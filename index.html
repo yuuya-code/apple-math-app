@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>かずのくらべっこ - 1万までの数</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>かずの くらべっこ</h1>
+            <div class="score-container">
+                <span class="score-label">スコア:</span>
+                <span id="score">0</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="hint-container">
+                <button id="hint-btn" onclick="toggleHint()">ヒントをみる（りんごの図）</button>
+            </div>
+            <div id="question-text">大きなのは どっちかな？</div>
+            
+            <div id="game-container">
+                <div id="panel-left" class="number-panel" onclick="checkAnswer('left')">
+                    <div class="visual-area" id="visual-left"></div>
+                    <div class="number-label" id="number-left">0</div>
+                </div>
+
+                <div class="vs-divider">VS</div>
+
+                <div id="panel-right" class="number-panel" onclick="checkAnswer('right')">
+                    <div class="visual-area" id="visual-right"></div>
+                    <div class="number-label" id="number-right">0</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="next-btn" onclick="nextQuestion()">つぎの問題へ</button>
+        </footer>
+
+        <!-- Overlay for feedback -->
+        <div id="feedback-overlay" class="hidden">
+            <div id="feedback-content">
+                <div id="feedback-icon"></div>
+                <div id="feedback-text"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
